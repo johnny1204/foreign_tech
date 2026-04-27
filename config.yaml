@@ -1,0 +1,42 @@
+lm_studio:
+  endpoint: "http://172.30.160.1:1234/v1"
+  summarize_model: "gemma-4-26b-a4b-it"
+  translate_model: "plamo-2-translate"
+  strict_model_control: false
+  strict_unload: false
+  model_ready_timeout_sec: 120
+  translate_force_plain_text_per_segment: false
+  translate_max_segments_per_chunk: 8
+  translate_source_lang: "English"
+  translate_target_lang: "Japanese"
+  translate_preset: "@local:plamo-2-translate-en2ja"
+
+whisper:
+  model: "large-v3"
+  device: "cuda"
+  language: "en"
+
+tts:
+  model: "Qwen/Qwen3-TTS-12Hz-0.6B-CustomVoice"
+  device: "cuda"
+  language: "Japanese"
+  speaker: "Ono_Anna"
+  prefer_base_voice: true
+  max_chars_per_call: 220
+  max_new_tokens: 1024
+  do_sample: false
+  temperature: 0.0
+  batch_size: 2
+
+server:
+  port: 8080
+  base_url: "https://<your-tunnel>.trycloudflare.com"
+
+pipeline:
+  chunk_tokens: 1200
+  output_dir: "./output"
+  skip_stt_if_subtitle_exists: true
+  merge_segments_before_translate: true
+  merge_min_chars: 40
+  merge_max_chars: 220
+  merge_max_gap_sec: 1.2

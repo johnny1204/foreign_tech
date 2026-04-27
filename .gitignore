@@ -1,0 +1,11 @@
+.codex
+.venv/
+__pycache__/
+*.pyc
+
+# Runtime outputs
+output/
+
+# OS/editor
+.DS_Store
+Thumbs.db
