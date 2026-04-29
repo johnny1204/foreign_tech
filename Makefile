@@ -15,7 +15,7 @@ VENV_PY := $(VENV_DIR)/Scripts/python.exe
 VENV_PIP := $(VENV_DIR)/Scripts/pip.exe
 endif
 
-.PHONY: help venv install check run run-skip-tts run-skip-publish run-resume-stage3 run-resume-stage3b run-tts-only tts-smoke serve cloudflare clean
+.PHONY: help venv install check run run-skip-tts run-skip-publish run-resume-stage3 run-resume-stage3b run-tts-only tts-smoke export-episodes serve cloudflare clean
 
 help:
 	@echo "Targets:"
@@ -29,6 +29,7 @@ help:
 	@echo "  make run-resume-stage3b SEGMENTS_EN='output/metadata/*.segments.en.json' [SKIP_TTS=1] [SKIP_PUBLISH=1]"
 	@echo "  make run-tts-only SEGMENTS_JA='output/metadata/*.segments.ja.json' [SKIP_PUBLISH=1]"
 	@echo "  make tts-smoke SEGMENTS_JA='output/metadata/*.segments.ja.json' [SMOKE_COUNT=20]"
+	@echo "  make export-episodes [OVERWRITE=1]   - Export output to Flutter episodes/"
 	@echo "  make serve [PORT=8080]         - Serve output directory (/player available)"
 	@echo "  make cloudflare [PORT=8080]    - Run cloudflared tunnel"
 	@echo "  make clean                     - Remove cache files"
@@ -97,6 +98,9 @@ tts-smoke: venv
 	fi
 	"$(VENV_PY)" scripts/make_tts_smoke_input.py --input "$(SEGMENTS_JA)" --output "./output/metadata/_smoke.segments.ja.json" --count "$(if $(SMOKE_COUNT),$(SMOKE_COUNT),20)"
 	"$(VENV_PY)" pipeline.py --config "$(CONFIG)" --resume-from stage4b --segments-ja "./output/metadata/_smoke.segments.ja.json" --skip-publish
+
+export-episodes: venv
+	"$(VENV_PY)" scripts/export_episodes_for_flutter.py --output-dir "./output" --episodes-dir "./episodes" $(if $(OVERWRITE),--overwrite,)
 
 serve: venv
 	"$(VENV_PY)" serve.py --dir "$(OUTPUT_DIR)" --port "$(PORT)"

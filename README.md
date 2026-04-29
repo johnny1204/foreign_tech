@@ -69,6 +69,24 @@ make cloudflare PORT=8080
 - `output/metadata/*.summary.ja.txt`
 - `output/feed.xml`
 
+## Flutter向けエクスポート
+
+`output/` と並列の `episodes/` を生成します（Androidオフライン再生向け）。
+
+```bash
+make export-episodes OVERWRITE=1
+```
+
+生成構造:
+
+```text
+episodes/
+└─ <episode-id>/
+   ├─ audio.mp3
+   ├─ subtitle.ja.srt
+   └─ metadata.json
+```
+
 ## 注意点
 
 - `stages/tts.py` は `qwen3_tts` 互換モジュール、または公式 `qwen-tts`（import名: `qwen_tts`）を利用します。

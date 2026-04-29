@@ -5,6 +5,7 @@ __pycache__/
 
 # Runtime outputs
 output/
+episodes/
 
 # OS/editor
 .DS_Store
