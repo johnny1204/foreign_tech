@@ -6,6 +6,12 @@ __pycache__/
 # Runtime outputs
 output/
 episodes/
+dist/
+
+# Flutter build outputs
+flutter_player/.dart_tool/
+flutter_player/build/
+flutter_player/.packages
 
 # OS/editor
 .DS_Store

@@ -82,10 +82,36 @@ make export-episodes OVERWRITE=1
 ```text
 episodes/
 └─ <episode-id>/
+   ├─ video.mp4 (optional)
    ├─ audio.mp3
    ├─ subtitle.ja.srt
    └─ metadata.json
 ```
+
+APKに同梱して最初から一覧表示したい場合:
+
+```bash
+make bundle-episodes
+```
+
+### ローカルWi-Fi転送（USB不要）
+
+1. エクスポートとzip化:
+
+```bash
+make export-episodes OVERWRITE=1
+make pack-episodes
+```
+
+2. PC側で配布サーバー起動:
+
+```bash
+make serve-pack PORT=8090
+```
+
+3. Androidアプリ側:
+- `import zip URL` に `http://<PCのLAN_IP>:8090/episodes.zip`
+- `Import` を実行
 
 ## 注意点
 

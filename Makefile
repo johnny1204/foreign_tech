@@ -15,7 +15,7 @@ VENV_PY := $(VENV_DIR)/Scripts/python.exe
 VENV_PIP := $(VENV_DIR)/Scripts/pip.exe
 endif
 
-.PHONY: help venv install check run run-skip-tts run-skip-publish run-resume-stage3 run-resume-stage3b run-tts-only tts-smoke export-episodes serve cloudflare clean
+.PHONY: help venv install check run run-skip-tts run-skip-publish run-resume-stage3 run-resume-stage3b run-tts-only tts-smoke export-episodes bundle-episodes pack-episodes serve-pack serve cloudflare clean
 
 help:
 	@echo "Targets:"
@@ -30,6 +30,9 @@ help:
 	@echo "  make run-tts-only SEGMENTS_JA='output/metadata/*.segments.ja.json' [SKIP_PUBLISH=1]"
 	@echo "  make tts-smoke SEGMENTS_JA='output/metadata/*.segments.ja.json' [SMOKE_COUNT=20]"
 	@echo "  make export-episodes [OVERWRITE=1]   - Export output to Flutter episodes/"
+	@echo "  make bundle-episodes                 - Copy episodes into flutter assets"
+	@echo "  make pack-episodes                   - Create dist/episodes.zip"
+	@echo "  make serve-pack [PORT=8090]          - Serve dist/ for Wi-Fi transfer"
 	@echo "  make serve [PORT=8080]         - Serve output directory (/player available)"
 	@echo "  make cloudflare [PORT=8080]    - Run cloudflared tunnel"
 	@echo "  make clean                     - Remove cache files"
@@ -101,6 +104,15 @@ tts-smoke: venv
 
 export-episodes: venv
 	"$(VENV_PY)" scripts/export_episodes_for_flutter.py --output-dir "./output" --episodes-dir "./episodes" $(if $(OVERWRITE),--overwrite,)
+
+bundle-episodes: venv
+	"$(VENV_PY)" scripts/bundle_episodes_for_flutter.py --episodes-dir "./episodes" --assets-dir "./flutter_player/assets/episodes"
+
+pack-episodes: venv
+	"$(VENV_PY)" scripts/pack_episodes.py --episodes-dir "./episodes" --out "./dist/episodes.zip"
+
+serve-pack:
+	$(PYTHON) -m http.server $(if $(PORT),$(PORT),8090) --directory "./dist"
 
 serve: venv
 	"$(VENV_PY)" serve.py --dir "$(OUTPUT_DIR)" --port "$(PORT)"

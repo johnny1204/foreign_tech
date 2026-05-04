@@ -1,25 +1,39 @@
 # flutter_player (Android first)
 
-Local offline player for:
-- `video.mp4` (optional)
+オフライン視聴用プレイヤー。
+
+- `video.mp4` (任意)
 - `audio.mp3`
 - `subtitle.ja.srt`
 - `metadata.json`
 
-## Expected directory
+## 画面構成
 
-Use the `episodes/` generated in `foreign_contents`:
+- 初期画面: エピソード一覧
+- メニュー:
+  - エピソード追加
+  - 設定
+  - 再読み込み
+- 設定画面: 配布サーバーURLを保存
+- 追加画面: `episodes.zip` をダウンロードしてインストール
 
-```text
-foreign_contents/
-├─ episodes/
-│  └─ <episode-id>/
-│     ├─ video.mp4 (optional)
-│     ├─ audio.mp3
-│     ├─ subtitle.ja.srt
-│     └─ metadata.json
-└─ flutter_player/
+## PC側（配布サーバー）
+
+```bash
+make export-episodes OVERWRITE=1
+make pack-episodes
+make serve-pack PORT=8090
 ```
+
+`episodes.zip` が `http://<PC_IP>:8090/episodes.zip` で配布されます。
+
+## アプリ側
+
+1. 初期画面右上メニューから「設定」
+2. 配布サーバーURLを保存（例: `http://192.168.11.32:8090`）
+3. メニューから「エピソード追加」
+4. 接続確認後にインストール
+5. 初期画面の一覧から再生
 
 ## Run
 
@@ -27,5 +41,3 @@ foreign_contents/
 flutter pub get
 flutter run
 ```
-
-If the episodes path is not detected, use `Browse` and point to `../episodes`.
